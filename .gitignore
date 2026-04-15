@@ -1,0 +1,41 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# LibreIncu source — kept locally only.
+# El sitio sólo necesita el export estático en public/libreincu/
+libreincu-web-web/
+
+# Material de trabajo (no se publica)
+*.pdf
+Captura de pantalla*
+# Fotos sueltas en la raíz: las versiones publicadas viven en public/assets/
+/IMG_*.jpg
+/IMG_*.JPG
+/fabrizio.jpg
+/javier.png
+/pablo.png
+/martin.png
+/info

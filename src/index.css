@@ -1,0 +1,175 @@
+/* =========================================================
+   LibreAgro · Design tokens
+   Paleta orgánica (marrón, naranja, verde) + capa luminosa
+   ========================================================= */
+
+:root {
+  /* Tierra y bosque */
+  --tierra-profunda: #4A2C1A;
+  --tierra: #6B3D1F;
+  --arcilla: #B85C2C;
+  --terracota: #C8642A;
+  --naranja-sol: #E89557;
+  --naranja-luz: #F4B484;
+
+  --verde-surco: #2D5A27;
+  --verde-bosque: #3E6B3A;
+  --verde-musgo: #6B8E5A;
+  --verde-tierno: #94C973;
+  --verde-pasto: #B8D87E;
+
+  /* Neutros cálidos */
+  --hueso: #F7F1E6;
+  --crema: #ECE2D0;
+  --crema-suave: #F4ECDD;
+  --tinta: #1F1B16;
+  --tinta-suave: #3D352B;
+  --tinta-tenue: #6B5F50;
+
+  /* Acento tecnológico (uso sutil) */
+  --led: #4FD1B0;
+
+  /* Tipografía */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Layout */
+  --max-w: 1240px;
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 28px;
+  --radius-organic: 62% 38% 55% 45% / 48% 60% 40% 52%;
+
+  --shadow-soft: 0 10px 40px -18px rgba(74, 44, 26, 0.25);
+  --shadow-warm: 0 24px 60px -28px rgba(184, 92, 44, 0.35);
+
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--hueso);
+  color: var(--tinta-suave);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; text-decoration: none; transition: color .25s var(--ease); }
+
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--tinta);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+p { color: var(--tinta-suave); }
+
+::selection { background: var(--naranja-luz); color: var(--tinta); }
+
+/* Layout helpers */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tierra);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--terracota);
+  display: inline-block;
+}
+
+/* Reusable button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
+}
+
+.btn-primary {
+  background: var(--tinta);
+  color: var(--hueso);
+}
+
+.btn-primary:hover {
+  background: var(--terracota);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-warm);
+}
+
+.btn-ghost {
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+}
+
+.btn-ghost:hover {
+  background: var(--tinta);
+  color: var(--hueso);
+  transform: translateY(-2px);
+}
+
+/* LED indicator */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 209, 176, .55); }
+  70%      { box-shadow: 0 0 0 12px rgba(79, 209, 176, 0); }
+}
+
+.led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--led);
+  display: inline-block;
+  animation: pulse 2.4s infinite;
+}
+
+/* Subtle scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .led { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { scroll-behavior: auto; }
+}
